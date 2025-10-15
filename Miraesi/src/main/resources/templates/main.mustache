@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>버스 도착 안내 - 메인</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+{{>layouts/header}}
+<main class="main-container">
+    <!-- 검색 섹션 -->
+    <section class="search-section">
+        <div class="search-content">
+            <h2 class="search-title">버스 정보를 검색하세요</h2>
+            <p class="search-subtitle">정류장 이름, 번호 또는 버스 번호를 입력해주세요</p>
+
+            <div class="search-box">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="정류장 또는 버스 번호 검색">
+                <button type="button" class="search-button" id="searchButton">검색</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 빠른 메뉴 섹션 -->
+    <section class="quick-menu-section">
+        <div class="quick-menu-container">
+            <h3 class="section-title">빠른 메뉴</h3>
+
+            <div class="menu-grid">
+                <!-- 실시간 도착 정보 -->
+                <a href="/arrival" class="menu-card">
+                    <div class="menu-icon-wrapper arrival">
+                        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h4 class="menu-title">실시간 도착정보</h4>
+                    <p class="menu-description">버스 도착 시간을 실시간으로 확인하세요</p>
+                </a>
+
+                <!-- 경로 검색 -->
+                <a href="/route-search" class="menu-card">
+                    <div class="menu-icon-wrapper route">
+                        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h4 class="menu-title">경로 검색</h4>
+                    <p class="menu-description">출발지에서 목적지까지 최적 경로를 찾아보세요</p>
+                </a>
+
+                <!-- 즐겨찾기 -->
+                <a href="/favorites" class="menu-card">
+                    <div class="menu-icon-wrapper favorites">
+                        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <h4 class="menu-title">즐겨찾기</h4>
+                    <p class="menu-description">자주 이용하는 정류장을 저장하세요</p>
+                </a>
+
+                <!-- 노선도 -->
+                <a href="/map" class="menu-card">
+                    <div class="menu-icon-wrapper map">
+                        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                            <line x1="9" x2="9" y1="3" y2="18"></line>
+                            <line x1="15" x2="15" y1="6" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h4 class="menu-title">노선도</h4>
+                    <p class="menu-description">버스 노선도를 확인하세요</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 공지사항 섹션 -->
+    <section class="notice-section">
+        <div class="notice-container">
+            <h3 class="section-title">공지사항</h3>
+
+            <div class="notice-list">
+                <div class="notice-item">
+                    <div class="notice-badge">공지</div>
+                    <div class="notice-content">
+                        <h5 class="notice-title">버스 노선 변경 안내</h5>
+                        <p class="notice-date">2025.10.01</p>
+                    </div>
+                </div>
+
+                <div class="notice-item">
+                    <div class="notice-badge">안내</div>
+                    <div class="notice-content">
+                        <h5 class="notice-title">추석 연휴 운행 시간표 안내</h5>
+                        <p class="notice-date">2025.09.28</p>
+                    </div>
+                </div>
+
+                <div class="notice-item">
+                    <div class="notice-badge">이벤트</div>
+                    <div class="notice-content">
+                        <h5 class="notice-title">대중교통 이용 캠페인 진행</h5>
+                        <p class="notice-date">2025.09.25</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{{>layouts/footer}}
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>경로 검색 - 버스 도착 안내</title>
+    <link rel="stylesheet" href="/css/route-search.css">
+</head>
+<body>
+{{>layouts/header}}
+<main class="route-search-container">
+    <div class="page-header">
+        <h1 class="page-title">경로 검색</h1>
+        <p class="page-subtitle">출발지와 도착지를 입력하여 최적의 경로를 찾아보세요</p>
+    </div>
+
+    <!-- 검색 입력 섹션 -->
+    <section class="search-input-section">
+        <div class="search-card">
+            <div class="location-inputs">
+                <!-- 출발지 -->
+                <div class="input-group">
+                    <div class="input-icon start">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <input type="text" id="startLocation" class="location-input" placeholder="출발지를 입력하세요">
+                    <button class="current-location-btn" title="현재 위치">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 교환 버튼 -->
+                <button class="swap-btn" id="swapBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9"></polyline>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 23 3 19 7 15"></polyline>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                </button>
+
+                <!-- 도착지 -->
+                <div class="input-group">
+                    <div class="input-icon end">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <input type="text" id="endLocation" class="location-input" placeholder="도착지를 입력하세요">
+                </div>
+            </div>
+
+            <button class="search-route-btn" id="searchRouteBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                경로 검색
+            </button>
+        </div>
+    </section>
+
+    <!-- 검색 옵션 -->
+    <section class="search-options">
+        <h3 class="options-title">검색 옵션</h3>
+        <div class="option-buttons">
+            <button class="option-btn active" data-option="optimal">최적</button>
+            <button class="option-btn" data-option="time">최단시간</button>
+            <button class="option-btn" data-option="transfer">최소환승</button>
+            <button class="option-btn" data-option="walk">도보최소</button>
+        </div>
+    </section>
+
+    <!-- 검색 결과 섹션 -->
+    <section class="search-results" id="searchResults" style="display: none;">
+        <h3 class="results-title">검색 결과</h3>
+
+        <div class="result-list">
+            <!-- 결과 카드 1 -->
+            <div class="result-card">
+                <div class="result-header">
+                    <span class="result-badge optimal">추천</span>
+                    <div class="result-time">
+                        <span class="time">약 35분</span>
+                        <span class="cost">1,500원</span>
+                    </div>
+                </div>
+                <div class="result-route">
+                    <div class="route-step">
+                        <div class="step-icon bus">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 6v6"></path>
+                                <path d="M15 6v6"></path>
+                                <path d="M2 12h19.6"></path>
+                                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+                                <circle cx="7" cy="18" r="2"></circle>
+                                <circle cx="16" cy="18" r="2"></circle>
+                            </svg>
+                        </div>
+                        <div class="step-info">
+                            <div class="bus-number">142번</div>
+                            <div class="bus-detail">시청 정류장 → 대전역 (10개 정류장, 25분)</div>
+                        </div>
+                    </div>
+                    <div class="route-arrow">→</div>
+                    <div class="route-step">
+                        <div class="step-icon walk">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="5" r="1"></circle>
+                                <path d="m9 20 3-6 3 6"></path>
+                                <path d="m6 8 6 2 6-2"></path>
+                                <path d="M12 10v4"></path>
+                            </svg>
+                        </div>
+                        <div class="step-info">
+                            <div class="walk-info">도보 이동</div>
+                            <div class="bus-detail">약 400m (10분)</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="detail-btn">상세보기</button>
+            </div>
+
+            <!-- 결과 카드 2 -->
+            <div class="result-card">
+                <div class="result-header">
+                    <span class="result-badge time">빠름</span>
+                    <div class="result-time">
+                        <span class="time">약 30분</span>
+                        <span class="cost">3,000원</span>
+                    </div>
+                </div>
+                <div class="result-route">
+                    <div class="route-step">
+                        <div class="step-icon bus">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 6v6"></path>
+                                <path d="M15 6v6"></path>
+                                <path d="M2 12h19.6"></path>
+                                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+                                <circle cx="7" cy="18" r="2"></circle>
+                                <circle cx="16" cy="18" r="2"></circle>
+                            </svg>
+                        </div>
+                        <div class="step-info">
+                            <div class="bus-number">705번</div>
+                            <div class="bus-detail">시청 정류장 → 유성터미널 (15개 정류장, 20분)</div>
+                        </div>
+                    </div>
+                    <div class="route-arrow">→</div>
+                    <div class="route-step">
+                        <div class="step-icon bus">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 6v6"></path>
+                                <path d="M15 6v6"></path>
+                                <path d="M2 12h19.6"></path>
+                                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+                                <circle cx="7" cy="18" r="2"></circle>
+                                <circle cx="16" cy="18" r="2"></circle>
+                            </svg>
+                        </div>
+                        <div class="step-info">
+                            <div class="bus-number">102번</div>
+                            <div class="bus-detail">유성터미널 → 목적지 (3개 정류장, 10분)</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="detail-btn">상세보기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 초기 안내 메시지 -->
+    <section class="empty-state" id="emptyState">
+        <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <h3 class="empty-title">출발지와 도착지를 입력해주세요</h3>
+        <p class="empty-description">최적의 버스 경로를 찾아드립니다</p>
+    </section>
+</main>
+{{>layouts/footer}}
+<script src="/js/route-search.js"></script>
+</body>
+</html>
