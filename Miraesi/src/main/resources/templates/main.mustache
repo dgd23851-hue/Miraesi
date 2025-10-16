@@ -13,16 +13,22 @@
     <section class="search-section">
         <div class="search-content">
             <h2 class="search-title">버스 정보를 검색하세요</h2>
-            <p class="search-subtitle">정류장 이름, 번호 또는 버스 번호를 입력해주세요</p>
+            <p class="search-subtitle">정류장명 또는 ARS번호</p>
 
-            <div class="search-box">
+            <!-- A안: GET 폼으로 /stops?q=... 전송 -->
+            <form class="search-box" method="get" action="{{{_ctx}}}/stops">
                 <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.3-4.3"></path>
                 </svg>
-                <input type="text" id="searchInput" class="search-input" placeholder="정류장 또는 버스 번호 검색">
-                <button type="button" class="search-button" id="searchButton">검색</button>
-            </div>
+                <input type="text"
+                       id="searchInput"
+                       name="q"
+                       class="search-input"
+                       placeholder="정류장명 또는 ARS번호(숫자)"
+                       autofocus>
+                <button type="submit" class="search-button">검색</button>
+            </form>
         </div>
     </section>
 
@@ -33,7 +39,7 @@
 
             <div class="menu-grid">
                 <!-- 실시간 도착 정보 -->
-                <a href="/arrival" class="menu-card">
+                <a href="{{{_ctx}}}/arrival" class="menu-card">
                     <div class="menu-icon-wrapper arrival">
                         <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
@@ -68,7 +74,7 @@
                 </a>
 
                 <!-- 노선도 -->
-                <a href="/map" class="menu-card">
+                <a href="{{{_ctx}}}/map" class="menu-card">
                     <div class="menu-icon-wrapper map">
                         <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>

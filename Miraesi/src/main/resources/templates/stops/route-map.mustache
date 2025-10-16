@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노선도 - 버스 도착 안내</title>
+    <link rel="stylesheet" href="/css/route-map.css">
+</head>
+<body>
+<main class="route-map-container">
+    <!-- 헤더 -->
+    <header class="page-header">
+        <div class="header-content">
+            <button class="back-btn" onclick="history.back()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6"></path>
+                </svg>
+            </button>
+            <h1 class="page-title">버스 노선도</h1>
+        </div>
+    </header>
+
+    <!-- 검색 및 필터 -->
+    <section class="search-filter-section">
+        <div class="search-box">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="text" id="routeSearch" class="search-input" placeholder="버스 번호 검색 (예: 142)">
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">전체</button>
+            <button class="filter-tab" data-filter="regular">일반</button>
+            <button class="filter-tab" data-filter="express">급행</button>
+            <button class="filter-tab" data-filter="local">지선</button>
+            <button class="filter-tab" data-filter="wide">광역</button>
+        </div>
+    </section>
+
+    <!-- 노선 리스트 -->
+    <section class="routes-list">
+        <div class="routes-grid" id="routesGrid">
+        </div>
+
+        <!-- 결과 없음 -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <svg class="no-results-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6v6"></path>
+                <path d="M15 6v6"></path>
+                <path d="M2 12h19.6"></path>
+                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+                <circle cx="7" cy="18" r="2"></circle>
+                <circle cx="16" cy="18" r="2"></circle>
+            </svg>
+            <h3 class="no-results-title">검색 결과가 없습니다</h3>
+            <p class="no-results-description">다른 버스 번호로 검색해보세요</p>
+        </div>
+    </section>
+
+    <!-- 범례 -->
+    <section class="legend-section">
+        <h3 class="legend-title">버스 유형</h3>
+        <div class="legend-items">
+            <div class="legend-item">
+                <div class="legend-badge regular">일반</div>
+                <span class="legend-text">시내 주요 노선</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-badge express">급행</div>
+                <span class="legend-text">주요 정류장만 정차</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-badge local">지선</div>
+                <span class="legend-text">주거 지역 순환</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-badge wide">광역</div>
+                <span class="legend-text">시외 연결 노선</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 모달 (노선 상세) -->
+    <div class="modal" id="routeModal" style="display: none;">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-route-number" id="modalRouteNumber">142</span>
+                    <span class="modal-route-type" id="modalRouteType">일반</span>
+                </h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-route-info">
+                    <h3 id="modalRouteName">대전역 ↔ 유성온천</h3>
+                    <div class="modal-meta">
+                            <span class="meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                <span id="modalInterval">배차간격 10-15분</span>
+                            </span>
+                        <span class="meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                <span id="modalOperatingTime">운행시간 05:30-23:00</span>
+                            </span>
+                    </div>
+                </div>
+
+                <div class="modal-stops">
+                    <h4 class="stops-title">정류장 목록</h4>
+                    <div class="stops-list" id="modalStopsList">
+                        <!-- 정류장 목록이 동적으로 추가됩니다 -->
+                        <!--
+                        <div class="stop-item">
+                            <div class="stop-marker">1</div>
+                            <div class="stop-name">정류장명</div>
+                        </div>
+                        -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="/js/route-map.js"></script>
+</body>
+</html>

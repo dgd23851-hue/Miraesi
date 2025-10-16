@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정류장 검색 - 버스 도착 안내</title>
+    <link rel="stylesheet" href="/css/list.css">
+</head>
+<body>
+<div class="container">
+    <!-- 헤더 -->
+    <header class="page-header">
+        <div class="header-content">
+            <button class="back-btn" onclick="history.back()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6"></path>
+                </svg>
+            </button>
+            <h1 class="page-title">정류장 검색</h1>
+        </div>
+    </header>
+
+    <!-- 검색 폼 -->
+    <section class="search-section">
+        <form method="get" action="/stops" class="search-form">
+            <div class="search-input-group">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="text" name="q" class="search-input" placeholder="정류장명 또는 ARS번호(숫자)" value="{{q}}"
+                       autofocus>
+                {{#q}}
+                    <button type="button" class="clear-btn" onclick="this.form.q.value=''; this.form.submit();">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="m15 9-6 6"></path>
+                            <path d="m9 9 6 6"></path>
+                        </svg>
+                    </button>
+                {{/q}}
+            </div>
+            <button type="submit" class="search-btn">검색</button>
+            <a class="reset-btn" href="/stops">초기화</a>
+        </form>
+    </section>
+
+    <!-- 검색 결과 정보 -->
+    <section class="results-info">
+        {{#q}}
+            <p class="info-text">
+                검색어 '<strong class="search-term">{{q}}</strong>' 결과
+                <strong class="result-count">{{count}}건</strong>
+                {{#hasMore}}
+                    <span class="info-badge">최대 100건 표시</span>
+                {{/hasMore}}
+            </p>
+        {{/q}}
+        {{^q}}
+            <p class="info-text">
+                <svg class="info-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4"></path>
+                    <path d="M12 8h.01"></path>
+                </svg>
+                임시로 최근 100건을 보여줍니다. 검색어를 입력하세요.
+            </p>
+        {{/q}}
+    </section>
+
+    <!-- 검색 결과 테이블 -->
+    {{^stops}}
+        <div class="no-results">
+            <svg class="no-results-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <h3 class="no-results-title">검색 결과가 없습니다</h3>
+            <p class="no-results-description">다른 검색어로 다시 시도해보세요</p>
+        </div>
+    {{/stops}}
+
+    {{#stops.0}}
+        <section class="results-table-section">
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                    <tr>
+                        <th class="col-name">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            정류장명
+                        </th>
+                        <th class="col-ars">ARS번호</th>
+                        <th class="col-id">정류장ID</th>
+                        <th class="col-coord">좌표</th>
+                        <th class="col-map">지도</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#stops}}
+                        <tr class="result-row">
+                            <td class="col-name">
+                                <span class="stop-name">{{stopName}}</span>
+                            </td>
+                            <td class="col-ars">
+                                <span class="ars-badge">{{arsId}}</span>
+                            </td>
+                            <td class="col-id">
+                                <span class="stop-id">{{stopId}}</span>
+                            </td>
+                            <td class="col-coord">
+                                <span class="coord-text">{{lat}}, {{lon}}</span>
+                            </td>
+                            <td class="col-map">
+                                <a href="https://maps.google.com/?q={{lat}},{{lon}}" target="_blank" class="map-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                                    <line x1="9" x2="9" y1="3" y2="18"></line>
+                                    <line x1="15" x2="15" y1="6" y2="21"></line>
+                                </svg>
+                                지도
+                                </a>
+                            </td>
+                        </tr>
+                    {{/stops}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    {{/stops.0}}
+</div>
+</body>
+</html>
